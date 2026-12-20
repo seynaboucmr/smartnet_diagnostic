@@ -94,8 +94,12 @@ def run_ping():
         for key, value in measures.items():
             st.session_state[key] = float(value)
         st.session_state.ping_msg = ("ok", "Mesures récupérées. La bande passante reste à saisir.")
+    except FileNotFoundError:
+        st.session_state.ping_msg = ("error", "La commande ping n'est pas disponible sur ce serveur. "
+                                              "La mesure réelle fonctionne en lançant l'application en local.")
     except Exception as exc:
         st.session_state.ping_msg = ("error", f"Échec de la mesure : {exc}")
+
 
 
 def page_diagnostic():
