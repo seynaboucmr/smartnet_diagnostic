@@ -6,6 +6,7 @@ Diagnostic intelligent des pannes réseau par Machine Learning (projet L3 RSI �
 le modèle identifie l'état du réseau : `Normal`, `Congestion`, `High_Latency`,
 `Packet_Loss` ou `Connectivity_Issue`.
 
+
 ## Installation et exécution
 ```bash
 pip install -r requirements.txt
@@ -25,6 +26,12 @@ Lancer les commandes depuis la racine du dépôt.
 | SVM | 0,944 | 0,944 |
 
 Rapport complet : `docs/RapportFinal_SmartNet_Diagnostic.pdf`.
+## Application en ligne
+
+Démonstration : https://smartnetdiagnostic.streamlit.app
+
+> En ligne, le bouton « Mesurer avec ping » n'est pas disponible : la commande
+> s'exécute sur le serveur et non sur ton réseau. La mesure réelle fonctionne en local.
 
 ## Données
 2 500 observations synthétiques (500 par classe), générées avec des lois normales
