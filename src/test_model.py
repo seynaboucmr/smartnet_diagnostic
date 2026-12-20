@@ -1,55 +1,28 @@
+"""Test du modèle sur de nouvelles situations réseau, avec score de confiance."""
+from pathlib import Path
 
 import joblib
 import pandas as pd
 
-# Charger le modèle
-model = joblib.load("models/network_model.pkl")
+pd.set_option("display.width", 200)
 
-# Créer de nouvelles observations réseau
-new_data = pd.DataFrame([
-    {
-        "latency": 20,
-        "packet_loss": 0.1,
-        "bandwidth": 100,
-        "jitter": 2,
-        "availability": 99.9
-    },
-    {
-        "latency": 40,
-        "packet_loss": 0.2,
-        "bandwidth": 10,
-        "jitter": 5,
-        "availability": 99
-    },
-    {
-        "latency": 300,
-        "packet_loss": 0.5,
-        "bandwidth": 50,
-        "jitter": 20,
-        "availability": 95
-    },
-    {
-        "latency": 50,
-        "packet_loss": 15,
-        "bandwidth": 80,
-        "jitter": 10,
-        "availability": 98
-    },
-    {
-        "latency": 0,
-        "packet_loss": 0,
-        "bandwidth": 0,
-        "jitter": 0,
-        "availability": 0
-    }
-])
+ROOT = Path(__file__).resolve().parents[1]
+model = joblib.load(ROOT / "models" / "network_model.pkl")
 
-# Effectuer les prédictions
-predictions = model.predict(new_data)
+cases = [
+    ("Réseau sain",               dict(latency=25,  packet_loss=0.3, bandwidth=60, jitter=5,   availability=99.5)),
+    ("Congestion probable",       dict(latency=150, packet_loss=3,   bandwidth=90, jitter=35,  availability=95)),
+    ("Latence élevée",            dict(latency=300, packet_loss=0.5, bandwidth=50, jitter=15,  availability=98.5)),
+    ("Perte de paquets",          dict(latency=60,  packet_loss=15,  bandwidth=45, jitter=30,  availability=93)),
+    ("Coupure de connectivité",   dict(latency=600, packet_loss=70,  bandwidth=1,  jitter=100, availability=20)),
+    ("Cas ambigu (frontière)",    dict(latency=200, packet_loss=2,   bandwidth=70, jitter=22,  availability=97)),
+]
 
-# Afficher les résultats
-for i, prediction in enumerate(predictions):
-    print(f"\nSituation réseau {i + 1}")
-    print(new_data.iloc[i].to_dict())
-    print("Diagnostic :", prediction)
+X_new = pd.DataFrame([values for _, values in cases])
+predictions = model.predict(X_new)
+probas = model.predict_proba(X_new)   # probabilité de chaque classe
 
+for (title, values), pred, p in zip(cases, predictions, probas):
+    print(f"\n{title}")
+    print("  Mesures    :", values)
+    print(f"  Diagnostic : {pred}  (confiance {p.max():.0%})")
