@@ -24,7 +24,7 @@ Lancer les commandes depuis la racine du dépôt.
 | Decision Tree | 0,954 | 0,954 |
 | SVM | 0,944 | 0,944 |
 
-Rapport complet : `docs/Rapport_SmartNet_Diagnostic.docx`.
+Rapport complet : `docs/RapportFinal_SmartNet_Diagnostic.pdf`.
 
 ## Données
 2 500 observations synthétiques (500 par classe), générées avec des lois normales
